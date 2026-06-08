@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompts — Portafolio IA Educativa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy:    #042C53;
+            --blue-d:  #0C447C;
+            --blue-m:  #185FA5;
+            --blue:    #378ADD;
+            --blue-l:  #85B7EB;
+            --blue-xl: #B5D4F4;
+            --blue-bg: #E6F1FB;
+            --white:   #ffffff;
+            --gray-50: #F7F8FA;
+            --gray-100:#EAECF0;
+            --gray-400:#888780;
+            --gray-600:#5F5E5A;
+            --gray-800:#2C2C2A;
+            --code-bg: #0D1B2A;
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--gray-50);
+            color: var(--gray-800);
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(4, 44, 83, 0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(55, 138, 221, 0.25);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 52px;
+            border-bottom: 1px solid rgba(55,138,221,0.12);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-shrink: 0;
+        }
+
+        .navbar-brand::before {
+            content: '';
+            display: inline-block;
+            width: 24px; height: 24px;
+            background: var(--blue);
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 22px; height: 2px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 2px;
+            transition: transform 0.25s, opacity 0.25s;
+        }
+        .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-toggle.open span:nth-child(2) { opacity: 0; }
+        .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .menu-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2px;
+            padding: 6px 2rem;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2px;
+            justify-content: center;
+        }
+
+        .menu a {
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.68);
+            text-decoration: none;
+            padding: 0.28rem 0.6rem;
+            border-radius: var(--radius-sm);
+            transition: background 0.18s, color 0.18s;
+            white-space: nowrap;
+        }
+
+        .menu a:hover { background: rgba(55,138,221,0.22); color: var(--white); }
+        .menu a.active { background: var(--blue-m); color: var(--white); }
+
+        @media (max-width: 700px) {
+            .nav-toggle { display: flex; }
+            .menu-row { display: none; flex-direction: column; align-items: stretch; padding: 0.5rem 1.25rem 1rem; gap: 0; }
+            .menu-row.open { display: flex; }
+            .menu { flex-direction: column; align-items: stretch; width: 100%; gap: 0; }
+            .menu li { width: 100%; }
+            .menu a { display: block; font-size: 0.88rem; padding: 0.55rem 0.5rem; border-radius: 6px; }
+        }
+
+        /* ── PAGE HERO ── */
+        .page-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #0C2A4A 55%, #1A4A7A 100%);
+            padding: 4rem 2.5rem 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(55,138,221,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(55,138,221,0.07) 1px, transparent 1px);
+            background-size: 52px 52px;
+            pointer-events: none;
+        }
+
+        .page-hero-inner {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 1.1rem;
+        }
+        .breadcrumb a { color: var(--blue-l); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { color: rgba(255,255,255,0.3); }
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(55,138,221,0.15);
+            border: 1px solid rgba(55,138,221,0.3);
+            color: var(--blue-l);
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.85rem;
+            border-radius: 100px;
+            margin-bottom: 1.1rem;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-head);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.85rem;
+        }
+
+        .page-hero h1 span { color: var(--blue); }
+        .page-hero > .page-hero-inner > p {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            font-weight: 300;
+            max-width: 520px;
+        }
+
+        @media (max-width: 600px) {
+            .page-hero { padding: 2.5rem 1.25rem 2rem; }
+        }
+
+        /* ── LAYOUT ── */
+        .page-body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3.5rem 2.5rem 5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        @media (max-width: 600px) {
+            .page-body { padding: 2rem 1.25rem 3rem; gap: 2rem; }
+        }
+
+        /* ── LABELS & TITLES ── */
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blue-m);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-family: var(--font-head);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 1.25rem;
+            max-width: 620px;
+        }
+
+        /* ── QUÉ ES UN PROMPT ── */
+        .intro-card {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-left: 4px solid var(--blue-m);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 1.5rem 1.75rem;
+        }
+
+        .intro-card p {
+            font-size: 0.92rem;
+            color: var(--gray-600);
+            line-height: 1.75;
+            margin-bottom: 0.75rem;
+        }
+
+        .intro-card p:last-child { margin-bottom: 0; }
+
+        /* ── ANATOMÍA ── */
+        .anatomy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .anatomy-item {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-md);
+            padding: 1.1rem 1.25rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .anatomy-item:hover {
+            border-color: var(--blue-xl);
+            transform: translateY(-3px);
+        }
+
+        .anatomy-num {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--blue-xl);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .anatomy-item h4 {
+            font-family: var(--font-head);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.3rem;
+        }
+
+        .anatomy-item p {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            line-height: 1.55;
+        }
+
+        /* ── PROMPT CARDS ── */
+        .prompt-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .prompt-card {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .prompt-card:hover {
+            box-shadow: 0 8px 32px rgba(55,138,221,0.1);
+            transform: translateY(-3px);
+        }
+
+        .prompt-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+            gap: 1rem;
+        }
+
+        .prompt-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .prompt-num {
+            width: 32px;
+            height: 32px;
+            background: var(--navy);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-head);
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--blue-l);
+            flex-shrink: 0;
+        }
+
+        .prompt-header h3 {
+            font-family: var(--font-head);
+            font-size: 0.97rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .prompt-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 0.22rem 0.7rem;
+            border-radius: 100px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .badge-educacion  { background: #E6F1FB; color: #185FA5; }
+        .badge-programacion{ background: #EAF3DE; color: #3B6D11; }
+        .badge-diseno     { background: #FAEEDA; color: #854F0B; }
+        .badge-evaluacion { background: #FBEAF0; color: #993556; }
+        .badge-ia         { background: #EEEDFE; color: #534AB7; }
+
+        .prompt-body {
+            padding: 1.25rem 1.5rem;
+        }
+
+        .prompt-desc {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Caja de prompt tipo terminal */
+        .prompt-box {
+            background: var(--code-bg);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .prompt-box-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .prompt-box-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .prompt-box-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-r { background: #FF5F57; }
+        .dot-y { background: #FEBC2E; }
+        .dot-g { background: #28C840; }
+
+        .prompt-box-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 0.05em;
+        }
+
+        .copy-btn {
+            background: rgba(55,138,221,0.15);
+            border: 1px solid rgba(55,138,221,0.25);
+            color: var(--blue-l);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .copy-btn:hover { background: rgba(55,138,221,0.28); }
+        .copy-btn.copied { color: #28C840; border-color: rgba(40,200,64,0.3); }
+
+        .prompt-text {
+            padding: 1.1rem 1.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: #C9D8EA;
+            line-height: 1.75;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .prompt-text .kw-role  { color: #85B7EB; font-weight: 500; }
+        .prompt-text .kw-task  { color: #FEBC2E; }
+        .prompt-text .kw-ctx   { color: #A8D5A2; }
+        .prompt-text .kw-fmt   { color: #D4A8E1; }
+
+        /* resultado esperado */
+        .prompt-result {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            background: var(--blue-bg);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 1rem;
+            font-size: 0.82rem;
+            color: var(--blue-d);
+            line-height: 1.55;
+        }
+
+        .prompt-result::before {
+            content: '✓';
+            font-weight: 700;
+            color: var(--blue-m);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ── TIPS ── */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tip-card {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .tip-card:hover {
+            border-color: var(--blue-xl);
+            transform: translateY(-3px);
+        }
+
+        .tip-icon {
+            font-size: 1.4rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .tip-card h4 {
+            font-family: var(--font-head);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.3rem;
+        }
+
+        .tip-card p {
+            font-size: 0.82rem;
+            color: var(--gray-600);
+            line-height: 1.55;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.45);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.82rem;
+            border-top: 1px solid rgba(55,138,221,0.15);
+        }
+
+        footer span { color: var(--blue-l); }
+
+        /* ── ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="navbar-brand">IA Educativa</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="menu-row" id="menuRow">
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="presentacion.html">Presentación</a></li>
+                <li><a href="introduccion.html">Introducción</a></li>
+                <li><a href="prompts.html" class="active">Prompts</a></li>
+                <li><a href="contenidos.html">Contenidos IA</a></li>
+                <li><a href="multimedia.html">Multimedia</a></li>
+                <li><a href="scratch.html">Scratch</a></li>
+                <li><a href="aprendizaje.html">Aprendizaje</a></li>
+                <li><a href="herramientas.html">Herramientas</a></li>
+                <li><a href="reflexiones.html">Reflexiones</a></li>
+                <li><a href="conclusiones.html">Conclusiones</a></li>
+                <li><a href="referencias.html">Referencias</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="index.html">Inicio</a>
+                <span>/</span>
+                <span>Prompts</span>
+            </div>
+            <div class="page-eyebrow">Ingeniería de Prompts</div>
+            <h1>Diseño de <span>Prompts</span><br>Educativos</h1>
+            <p>Instrucciones estructuradas para guiar modelos de IA hacia respuestas precisas, útiles y pedagógicamente valiosas.</p>
+        </div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="page-body">
+
+        <!-- Qué es un prompt -->
+        <div class="reveal">
+            <div class="section-label">Concepto</div>
+            <div class="section-title">¿Qué es un Prompt?</div>
+            <div class="intro-card">
+                <p>Un <strong>prompt</strong> es la instrucción o conjunto de instrucciones que se le proporciona a un modelo de inteligencia artificial para orientar su respuesta. La calidad del prompt determina directamente la utilidad, precisión y profundidad del resultado obtenido.</p>
+                <p>En el contexto educativo, diseñar prompts efectivos permite a docentes y estudiantes obtener explicaciones claras, materiales de apoyo personalizados, evaluaciones adaptadas y recursos interactivos generados con IA de manera eficiente.</p>
+            </div>
+        </div>
+
+        <!-- Anatomía -->
+        <div class="reveal">
+            <div class="section-label">Estructura</div>
+            <div class="section-title">Anatomía de un Buen Prompt</div>
+            <div class="section-desc">Todo prompt educativo efectivo se construye sobre cuatro componentes clave.</div>
+            <div class="anatomy-grid">
+                <div class="anatomy-item">
+                    <div class="anatomy-num">01</div>
+                    <h4>Rol</h4>
+                    <p>Define quién debe ser la IA: docente, tutor, experto o asistente.</p>
+                </div>
+                <div class="anatomy-item">
+                    <div class="anatomy-num">02</div>
+                    <h4>Tarea</h4>
+                    <p>Describe con claridad la acción que debe realizar: explicar, crear, evaluar.</p>
+                </div>
+                <div class="anatomy-item">
+                    <div class="anatomy-num">03</div>
+                    <h4>Contexto</h4>
+                    <p>Especifica el público, nivel académico y tema concreto a tratar.</p>
+                </div>
+                <div class="anatomy-item">
+                    <div class="anatomy-num">04</div>
+                    <h4>Formato</h4>
+                    <p>Indica cómo debe presentarse la respuesta: lista, tabla, párrafos, código.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROMPTS -->
+        <div class="reveal">
+            <div class="section-label">Ejemplos</div>
+            <div class="section-title">Prompts Diseñados</div>
+            <div class="section-desc">Cuatro prompts elaborados para diferentes propósitos dentro de la formación en sistemas e informática.</div>
+
+            <div class="prompt-list">
+
+                <!-- PROMPT 1 -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <div class="prompt-meta">
+                            <div class="prompt-num">01</div>
+                            <h3>Explicación de Concepto Técnico</h3>
+                        </div>
+                        <span class="prompt-badge badge-educacion">Educación</span>
+                    </div>
+                    <div class="prompt-body">
+                        <p class="prompt-desc">Ideal para obtener explicaciones claras de temas complejos adaptadas al nivel del estudiante, usando ejemplos cotidianos y analogías comprensibles.</p>
+                        <div class="prompt-box">
+                            <div class="prompt-box-bar">
+                                <div class="prompt-box-dots">
+                                    <span class="dot-r"></span>
+                                    <span class="dot-y"></span>
+                                    <span class="dot-g"></span>
+                                </div>
+                                <span class="prompt-box-label">prompt · educación</span>
+                                <button class="copy-btn" data-target="p1">Copiar</button>
+                            </div>
+                            <pre class="prompt-text" id="p1"><span class="kw-role">Actúa como un docente universitario experto en sistemas informáticos</span> con habilidad para simplificar conceptos complejos.
+
+<span class="kw-task">Explica el concepto de "bases de datos relacionales"</span> de manera clara y progresiva.
+
+<span class="kw-ctx">Tu audiencia son estudiantes de primer semestre de Tecnología en Sistemas que tienen conocimientos básicos de informática pero nunca han programado.</span>
+
+<span class="kw-fmt">Estructura tu respuesta así:
+1. Definición sencilla (máximo 3 líneas)
+2. Analogía con la vida cotidiana
+3. Componentes principales (tabla o lista)
+4. Ejemplo práctico real
+5. Una pregunta de reflexión para el estudiante</span></pre>
+                        </div>
+                        <div class="prompt-result">Genera una explicación pedagógica estructurada, progresiva y adaptada al nivel del estudiante, con ejemplos que faciliten la comprensión y promuevan el pensamiento crítico.</div>
+                    </div>
+                </div>
+
+                <!-- PROMPT 2 -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <div class="prompt-meta">
+                            <div class="prompt-num">02</div>
+                            <h3>Generador de Quiz Evaluativo</h3>
+                        </div>
+                        <span class="prompt-badge badge-evaluacion">Evaluación</span>
+                    </div>
+                    <div class="prompt-body">
+                        <p class="prompt-desc">Permite crear evaluaciones completas con preguntas de diferente dificultad, opciones múltiples y justificaciones de cada respuesta correcta.</p>
+                        <div class="prompt-box">
+                            <div class="prompt-box-bar">
+                                <div class="prompt-box-dots">
+                                    <span class="dot-r"></span>
+                                    <span class="dot-y"></span>
+                                    <span class="dot-g"></span>
+                                </div>
+                                <span class="prompt-box-label">prompt · evaluación</span>
+                                <button class="copy-btn" data-target="p2">Copiar</button>
+                            </div>
+                            <pre class="prompt-text" id="p2"><span class="kw-role">Eres un evaluador académico especializado en tecnología e informática.</span>
+
+<span class="kw-task">Crea un quiz de 10 preguntas de opción múltiple sobre el tema "Fundamentos de Programación en Python".</span>
+
+<span class="kw-ctx">El quiz está dirigido a estudiantes de segundo semestre de Tecnología en Sistemas. Debe incluir preguntas de tres niveles de dificultad: básico (4), intermedio (4) y avanzado (2).</span>
+
+<span class="kw-fmt">Para cada pregunta incluye:
+- Enunciado claro y sin ambigüedades
+- Cuatro opciones (A, B, C, D)
+- Indicación de la respuesta correcta
+- Justificación breve de por qué es correcta
+- Nivel de dificultad entre paréntesis
+
+Finaliza con una rúbrica de calificación.</span></pre>
+                        </div>
+                        <div class="prompt-result">Produce un banco de preguntas listo para usar como evaluación formal, con respuestas justificadas que también sirven como material de retroalimentación para el estudiante.</div>
+                    </div>
+                </div>
+
+                <!-- PROMPT 3 -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <div class="prompt-meta">
+                            <div class="prompt-num">03</div>
+                            <h3>Asistente de Código y Depuración</h3>
+                        </div>
+                        <span class="prompt-badge badge-programacion">Programación</span>
+                    </div>
+                    <div class="prompt-body">
+                        <p class="prompt-desc">Diseñado para obtener ayuda con código, identificar errores y aprender buenas prácticas de programación con explicaciones paso a paso.</p>
+                        <div class="prompt-box">
+                            <div class="prompt-box-bar">
+                                <div class="prompt-box-dots">
+                                    <span class="dot-r"></span>
+                                    <span class="dot-y"></span>
+                                    <span class="dot-g"></span>
+                                </div>
+                                <span class="prompt-box-label">prompt · programación</span>
+                                <button class="copy-btn" data-target="p3">Copiar</button>
+                            </div>
+                            <pre class="prompt-text" id="p3"><span class="kw-role">Actúa como un programador senior y mentor de código con experiencia en enseñanza.</span>
+
+<span class="kw-task">Analiza el siguiente fragmento de código, identifica todos los errores presentes y proporciona la versión corregida con mejoras de eficiencia.</span>
+
+<span class="kw-ctx">Soy estudiante de Tecnología en Sistemas aprendiendo Python. Necesito entender cada error para no repetirlo. El código que escribí intenta calcular el promedio de una lista de calificaciones.</span>
+
+<span class="kw-fmt">Organiza tu respuesta en estas secciones:
+1. Lista de errores encontrados (tipo de error + línea)
+2. Explicación de cada error en lenguaje simple
+3. Código corregido y optimizado (con comentarios)
+4. Buenas prácticas aplicadas
+5. Consejo final para evitar estos errores
+
+[PEGA AQUÍ TU CÓDIGO]</span></pre>
+                        </div>
+                        <div class="prompt-result">Entrega un análisis detallado del código con errores identificados, versión corregida comentada y explicaciones pedagógicas que refuerzan el aprendizaje de programación.</div>
+                    </div>
+                </div>
+
+                <!-- PROMPT 4 -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <div class="prompt-meta">
+                            <div class="prompt-num">04</div>
+                            <h3>Creador de Contenido Multimedia</h3>
+                        </div>
+                        <span class="prompt-badge badge-diseno">Diseño</span>
+                    </div>
+                    <div class="prompt-body">
+                        <p class="prompt-desc">Genera guiones completos para videos educativos, infografías o presentaciones con estructura narrativa, datos relevantes y llamados a la acción.</p>
+                        <div class="prompt-box">
+                            <div class="prompt-box-bar">
+                                <div class="prompt-box-dots">
+                                    <span class="dot-r"></span>
+                                    <span class="dot-y"></span>
+                                    <span class="dot-g"></span>
+                                </div>
+                                <span class="prompt-box-label">prompt · multimedia</span>
+                                <button class="copy-btn" data-target="p4">Copiar</button>
+                            </div>
+                            <pre class="prompt-text" id="p4"><span class="kw-role">Eres un diseñador instruccional y creador de contenido educativo digital.</span>
+
+<span class="kw-task">Crea el guion completo para un video educativo de 3 minutos sobre "Cómo funciona la Inteligencia Artificial".</span>
+
+<span class="kw-ctx">El video está dirigido a estudiantes de bachillerato y primeros semestres universitarios sin conocimientos previos de IA. El tono debe ser dinámico, cercano y motivador. Se publicará en YouTube como parte de un portafolio académico.</span>
+
+<span class="kw-fmt">El guion debe incluir:
+- Gancho inicial impactante (primeros 10 segundos)
+- Introducción del tema (30 segundos)
+- Desarrollo con 3 puntos clave (90 segundos)
+- Ejemplo visual o analogía para cada punto
+- Conclusión y llamado a la acción (30 segundos)
+- Sugerencias de recursos gráficos o animaciones por escena</span></pre>
+                        </div>
+                        <div class="prompt-result">Produce un guion audiovisual completo, listo para grabación, con estructura narrativa profesional, indicaciones visuales y un mensaje claro orientado al aprendizaje.</div>
+                    </div>
+                </div>
+
+                <!-- PROMPT 5 -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <div class="prompt-meta">
+                            <div class="prompt-num">05</div>
+                            <h3>Plan de Aprendizaje Personalizado</h3>
+                        </div>
+                        <span class="prompt-badge badge-ia">IA Adaptativa</span>
+                    </div>
+                    <div class="prompt-body">
+                        <p class="prompt-desc">Genera rutas de aprendizaje personalizadas con recursos, tiempos y metas concretas según el perfil y objetivos de cada estudiante.</p>
+                        <div class="prompt-box">
+                            <div class="prompt-box-bar">
+                                <div class="prompt-box-dots">
+                                    <span class="dot-r"></span>
+                                    <span class="dot-y"></span>
+                                    <span class="dot-g"></span>
+                                </div>
+                                <span class="prompt-box-label">prompt · ia adaptativa</span>
+                                <button class="copy-btn" data-target="p5">Copiar</button>
+                            </div>
+                            <pre class="prompt-text" id="p5"><span class="kw-role">Eres un orientador académico especializado en tecnología y educación personalizada.</span>
+
+<span class="kw-task">Diseña un plan de aprendizaje de 4 semanas para aprender desarrollo web desde cero.</span>
+
+<span class="kw-ctx">Perfil del estudiante: 20 años, estudia Tecnología en Sistemas, dispone de 2 horas diarias entre semana y 4 horas los fines de semana. Su objetivo es construir su primer portafolio web antes de finalizar el semestre. Ya sabe usar computadora y tiene conocimientos básicos de ofimática.</span>
+
+<span class="kw-fmt">Para cada semana incluye:
+- Objetivo específico de la semana
+- Temas a estudiar (en orden lógico)
+- Recursos recomendados (gratuitos y en español)
+- Proyecto práctico de la semana
+- Criterio de avance para pasar a la siguiente semana
+
+Finaliza con una checklist de habilidades dominadas al completar el plan.</span></pre>
+                        </div>
+                        <div class="prompt-result">Genera una ruta de aprendizaje detallada, secuencial y adaptada al perfil real del estudiante, con recursos concretos, proyectos prácticos y métricas de progreso claras.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Buenas prácticas -->
+        <div class="reveal">
+            <div class="section-label">Consejos</div>
+            <div class="section-title">Buenas Prácticas para Diseñar Prompts</div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🎯</div>
+                    <h4>Sé específico</h4>
+                    <p>Cuanto más detallado sea el prompt, más precisa y útil será la respuesta del modelo.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🧩</div>
+                    <h4>Define el rol</h4>
+                    <p>Indicarle a la IA qué papel debe asumir mejora significativamente la calidad de la respuesta.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📋</div>
+                    <h4>Pide formato</h4>
+                    <p>Especifica si quieres listas, tablas, párrafos o código para obtener exactamente lo que necesitas.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🔁</div>
+                    <h4>Itera y mejora</h4>
+                    <p>Un buen prompt rara vez es perfecto en el primer intento. Refínalo según los resultados obtenidos.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📚</div>
+                    <h4>Da contexto</h4>
+                    <p>Menciona el nivel académico, el tema y el propósito para que la IA adapte su respuesta correctamente.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">✅</div>
+                    <h4>Verifica siempre</h4>
+                    <p>Revisa y contrasta la información generada. La IA es un apoyo, no una fuente de verdad absoluta.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 <span>Johan Sebastián Sarmiento Merchan</span> — Portafolio IA Educativa · Unidades Tecnológicas de Santander</p>
+    </footer>
+
+    <script>
+        // Hamburger
+        const toggle = document.getElementById('navToggle');
+        const menuRow = document.getElementById('menuRow');
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('open');
+            menuRow.classList.toggle('open');
+        });
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06 });
+        reveals.forEach(el => observer.observe(el));
+
+        // Copy buttons
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.target);
+                const text = target.innerText;
+                navigator.clipboard.writeText(text).then(() => {
+                    btn.textContent = '¡Copiado!';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btn.textContent = 'Copiar';
+                        btn.classList.remove('copied');
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

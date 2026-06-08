@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Personal — Portafolio IA Educativa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy:    #042C53;
+            --blue-d:  #0C447C;
+            --blue-m:  #185FA5;
+            --blue:    #378ADD;
+            --blue-l:  #85B7EB;
+            --blue-xl: #B5D4F4;
+            --blue-bg: #E6F1FB;
+            --white:   #ffffff;
+            --gray-50: #F7F8FA;
+            --gray-100:#EAECF0;
+            --gray-400:#888780;
+            --gray-600:#5F5E5A;
+            --gray-800:#2C2C2A;
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--gray-50);
+            color: var(--gray-800);
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(4, 44, 83, 0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(55, 138, 221, 0.25);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 52px;
+            border-bottom: 1px solid rgba(55,138,221,0.12);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-shrink: 0;
+        }
+
+        .navbar-brand::before {
+            content: '';
+            display: inline-block;
+            width: 24px; height: 24px;
+            background: var(--blue);
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 22px; height: 2px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 2px;
+            transition: transform 0.25s, opacity 0.25s;
+        }
+        .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-toggle.open span:nth-child(2) { opacity: 0; }
+        .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .menu-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2px;
+            padding: 6px 2rem;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2px;
+            justify-content: center;
+        }
+
+        .menu a {
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.68);
+            text-decoration: none;
+            padding: 0.28rem 0.6rem;
+            border-radius: var(--radius-sm);
+            transition: background 0.18s, color 0.18s;
+            white-space: nowrap;
+        }
+
+        .menu a:hover { background: rgba(55,138,221,0.22); color: var(--white); }
+        .menu a.active { background: var(--blue-m); color: var(--white); }
+
+        @media (max-width: 700px) {
+            .nav-toggle { display: flex; }
+            .menu-row { display: none; flex-direction: column; align-items: stretch; padding: 0.5rem 1.25rem 1rem; gap: 0; }
+            .menu-row.open { display: flex; }
+            .menu { flex-direction: column; align-items: stretch; width: 100%; gap: 0; }
+            .menu li { width: 100%; }
+            .menu a { display: block; font-size: 0.88rem; padding: 0.55rem 0.5rem; border-radius: 6px; }
+        }
+
+        /* ── PAGE HERO ── */
+        .page-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #0C2A4A 55%, #1A4A7A 100%);
+            padding: 4rem 2.5rem 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(55,138,221,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(55,138,221,0.07) 1px, transparent 1px);
+            background-size: 52px 52px;
+            pointer-events: none;
+        }
+
+        .page-hero-inner {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 1.1rem;
+        }
+        .breadcrumb a { color: var(--blue-l); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { color: rgba(255,255,255,0.3); }
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(55,138,221,0.15);
+            border: 1px solid rgba(55,138,221,0.3);
+            color: var(--blue-l);
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.85rem;
+            border-radius: 100px;
+            margin-bottom: 1.1rem;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-head);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.85rem;
+        }
+
+        .page-hero h1 span { color: var(--blue); }
+
+        .page-hero > .page-hero-inner > div > p {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* Avatar hero */
+        .hero-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue-m), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            border: 3px solid rgba(55,138,221,0.4);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            .page-hero { padding: 2.5rem 1.25rem 2rem; }
+            .page-hero-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+            .hero-avatar { width: 70px; height: 70px; font-size: 1.4rem; }
+        }
+
+        /* ── LAYOUT ── */
+        .page-body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3.5rem 2.5rem 5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        @media (max-width: 600px) {
+            .page-body { padding: 2rem 1.25rem 3rem; gap: 2rem; }
+        }
+
+        /* ── LABELS & TITLES ── */
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blue-m);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-family: var(--font-head);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        /* ── QUIEN SOY — perfil card ── */
+        .profile-card {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        .profile-avatar-sm {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue-m), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .profile-card h3 {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-card .role-tag {
+            font-size: 0.8rem;
+            color: var(--blue-m);
+            font-weight: 500;
+            margin-bottom: 0.85rem;
+        }
+
+        .profile-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.72;
+            margin-bottom: 0.75rem;
+        }
+
+        .profile-card p:last-child { margin-bottom: 0; }
+
+        @media (max-width: 500px) {
+            .profile-card { grid-template-columns: 1fr; }
+        }
+
+        /* ── CARDS GRID ── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .feat-card {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-md);
+            padding: 1.4rem;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .feat-card:hover {
+            border-color: var(--blue-xl);
+            box-shadow: 0 6px 24px rgba(55,138,221,0.1);
+            transform: translateY(-3px);
+        }
+
+        .feat-icon {
+            width: 40px; height: 40px;
+            background: var(--blue-bg);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .feat-card h3 {
+            font-family: var(--font-head);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.35rem;
+        }
+
+        .feat-card p {
+            font-size: 0.84rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ── PROSE CARD ── */
+        .prose-card {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-md);
+            padding: 1.75rem 2rem;
+        }
+
+        .prose-card p {
+            font-size: 0.93rem;
+            color: var(--gray-600);
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        .prose-card p:last-child { margin-bottom: 0; }
+
+        /* ── INTERESES LIST ── */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.6rem;
+        }
+
+        .interest-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-md);
+            padding: 0.8rem 1.1rem;
+            font-size: 0.88rem;
+            color: var(--gray-600);
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .interest-item:hover {
+            border-color: var(--blue-xl);
+            transform: translateX(4px);
+        }
+
+        .interest-dot {
+            width: 8px; height: 8px;
+            background: var(--blue);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ── VISION CARD ── */
+        .vision-card {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blue-d) 100%);
+            border-radius: var(--radius-lg);
+            padding: 2rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-card::before {
+            content: '→';
+            position: absolute;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: var(--font-head);
+            font-size: 7rem;
+            font-weight: 800;
+            color: rgba(55,138,221,0.07);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .vision-card .badge {
+            display: inline-block;
+            background: rgba(55,138,221,0.2);
+            border: 1px solid rgba(55,138,221,0.35);
+            color: var(--blue-l);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            margin-bottom: 0.85rem;
+        }
+
+        .vision-card h3 {
+            font-family: var(--font-head);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.6rem;
+        }
+
+        .vision-card p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.62);
+            line-height: 1.7;
+            max-width: 600px;
+            margin-bottom: 0.75rem;
+        }
+
+        .vision-card p:last-child { margin-bottom: 0; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.45);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.82rem;
+            border-top: 1px solid rgba(55,138,221,0.15);
+        }
+
+        footer span { color: var(--blue-l); }
+
+        /* ── ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="navbar-brand">IA Educativa</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="menu-row" id="menuRow">
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="presentacion.html" class="active">Presentación</a></li>
+                <li><a href="introduccion.html">Introducción</a></li>
+                <li><a href="prompts.html">Prompts</a></li>
+                <li><a href="contenidos.html">Contenidos IA</a></li>
+                <li><a href="multimedia.html">Multimedia</a></li>
+                <li><a href="scratch.html">Scratch</a></li>
+                <li><a href="aprendizaje.html">Aprendizaje</a></li>
+                <li><a href="herramientas.html">Herramientas</a></li>
+                <li><a href="reflexiones.html">Reflexiones</a></li>
+                <li><a href="conclusiones.html">Conclusiones</a></li>
+                <li><a href="referencias.html">Referencias</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <div>
+                <div class="breadcrumb">
+                    <a href="index.html">Inicio</a>
+                    <span>/</span>
+                    <span>Presentación</span>
+                </div>
+                <div class="page-eyebrow">Sobre el autor</div>
+                <h1>Presentación<br><span>Personal</span></h1>
+                <p>Conociendo al autor y los objetivos de este portafolio digital.</p>
+            </div>
+            <div class="hero-avatar">JS</div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="page-body">
+
+        <!-- ¿Quién soy? -->
+        <div class="reveal">
+            <div class="section-label">Perfil</div>
+            <div class="section-title">¿Quién Soy?</div>
+            <div class="profile-card">
+                <div class="profile-avatar-sm">JS</div>
+                <div>
+                    <h3>Johan Sebastián Sarmiento Merchan</h3>
+                    <div class="role-tag">Tecnología en Desarrollo de Sistemas Informáticos · UTS</div>
+                    <p>Estudiante interesado en el desarrollo de software, la inteligencia artificial, el diseño web y las tecnologías emergentes aplicadas a la educación.</p>
+                    <p>Durante mi proceso de formación he adquirido conocimientos en programación, bases de datos, redes, diseño de contenidos digitales y desarrollo de soluciones tecnológicas orientadas a mejorar diferentes procesos académicos y empresariales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Perfil académico -->
+        <div class="reveal">
+            <div class="section-label">Conocimientos</div>
+            <div class="section-title">Mi Perfil Académico</div>
+            <div class="cards-grid">
+                <div class="feat-card">
+                    <div class="feat-icon">💻</div>
+                    <h3>Programación</h3>
+                    <p>Desarrollo de aplicaciones y soluciones tecnológicas utilizando diferentes herramientas y lenguajes de programación.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">🎨</div>
+                    <h3>Diseño Web</h3>
+                    <p>Construcción de páginas web con HTML, CSS y JavaScript para desarrollar interfaces modernas e interactivas.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">🤖</div>
+                    <h3>Inteligencia Artificial</h3>
+                    <p>Aplicación de herramientas de IA para la generación de contenidos, apoyo académico y optimización de procesos educativos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Objetivos -->
+        <div class="reveal">
+            <div class="section-label">Propósito</div>
+            <div class="section-title">Objetivos de Este Portafolio</div>
+            <div class="prose-card">
+                <p>El propósito principal de este portafolio es presentar las actividades, proyectos y conocimientos adquiridos durante la asignatura Desarrollo de Contenidos Digitales y Multimediales.</p>
+                <p>A través de este sitio web se evidencia la integración de recursos digitales, herramientas de inteligencia artificial, programación educativa y producción multimedia para la creación de experiencias de aprendizaje innovadoras.</p>
+            </div>
+        </div>
+
+        <!-- Competencias -->
+        <div class="reveal">
+            <div class="section-label">Habilidades</div>
+            <div class="section-title">Competencias Desarrolladas</div>
+            <div class="cards-grid">
+                <div class="feat-card">
+                    <div class="feat-icon">📐</div>
+                    <h3>Diseño de Contenidos</h3>
+                    <p>Creación de materiales educativos digitales utilizando diferentes herramientas tecnológicas.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">🤝</div>
+                    <h3>Trabajo Colaborativo</h3>
+                    <p>Participación en actividades académicas que fortalecen el trabajo en equipo y la comunicación efectiva.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">🔍</div>
+                    <h3>Resolución de Problemas</h3>
+                    <p>Capacidad para analizar situaciones y proponer soluciones mediante el uso de tecnologías digitales.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">💡</div>
+                    <h3>Creatividad e Innovación</h3>
+                    <p>Diseño de propuestas educativas apoyadas en inteligencia artificial y recursos multimedia.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Intereses -->
+        <div class="reveal">
+            <div class="section-label">Enfoque</div>
+            <div class="section-title">Áreas de Interés</div>
+            <div class="interests-grid">
+                <div class="interest-item"><div class="interest-dot"></div>Desarrollo de Software</div>
+                <div class="interest-item"><div class="interest-dot"></div>Inteligencia Artificial</div>
+                <div class="interest-item"><div class="interest-dot"></div>Diseño y Desarrollo Web</div>
+                <div class="interest-item"><div class="interest-dot"></div>Programación Educativa</div>
+                <div class="interest-item"><div class="interest-dot"></div>Transformación Digital</div>
+                <div class="interest-item"><div class="interest-dot"></div>Ciberseguridad</div>
+                <div class="interest-item"><div class="interest-dot"></div>Bases de Datos</div>
+                <div class="interest-item"><div class="interest-dot"></div>Innovación Tecnológica</div>
+            </div>
+        </div>
+
+        <!-- Visión profesional -->
+        <div class="reveal">
+            <div class="vision-card">
+                <div class="badge">Visión Profesional</div>
+                <h3>Mi Meta</h3>
+                <p>Continuar fortaleciendo mis conocimientos en el área de sistemas e informática para contribuir al desarrollo de soluciones tecnológicas innovadoras que generen impacto positivo en la educación, las organizaciones y la sociedad.</p>
+                <p>Busco mantenerme actualizado frente a las nuevas tendencias tecnológicas, especialmente aquellas relacionadas con inteligencia artificial, automatización y desarrollo de software.</p>
+            </div>
+        </div>
+
+        <!-- Mensaje final -->
+        <div class="reveal">
+            <div class="section-label">Cierre</div>
+            <div class="section-title">Mensaje Final</div>
+            <div class="prose-card">
+                <p>Este portafolio representa una muestra del aprendizaje adquirido durante el desarrollo de la asignatura y refleja el compromiso con la formación profesional, la innovación tecnológica y el uso responsable de herramientas digitales para la construcción de conocimiento.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 <span>Johan Sebastián Sarmiento Merchan</span> — Portafolio IA Educativa · Unidades Tecnológicas de Santander</p>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('navToggle');
+        const menuRow = document.getElementById('menuRow');
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('open');
+            menuRow.classList.toggle('open');
+        });
+
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

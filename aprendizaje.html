@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalización del Aprendizaje — Portafolio IA Educativa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy:    #042C53;
+            --blue-d:  #0C447C;
+            --blue-m:  #185FA5;
+            --blue:    #378ADD;
+            --blue-l:  #85B7EB;
+            --blue-xl: #B5D4F4;
+            --blue-bg: #E6F1FB;
+            --white:   #ffffff;
+            --gray-50: #F7F8FA;
+            --gray-100:#EAECF0;
+            --gray-400:#888780;
+            --gray-600:#5F5E5A;
+            --gray-800:#2C2C2A;
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--gray-50);
+            color: var(--gray-800);
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navbar y Hero (igual que en las otras páginas) */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(4, 44, 83, 0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(55, 138, 221, 0.25);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 52px;
+            border-bottom: 1px solid rgba(55,138,221,0.12);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .navbar-brand::before {
+            content: '';
+            display: inline-block;
+            width: 24px; height: 24px;
+            background: var(--blue);
+            border-radius: 6px;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 22px; height: 2px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 2px;
+        }
+        .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-toggle.open span:nth-child(2) { opacity: 0; }
+        .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .menu-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2px;
+            padding: 6px 2rem;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2px;
+            justify-content: center;
+        }
+
+        .menu a {
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.68);
+            text-decoration: none;
+            padding: 0.28rem 0.6rem;
+            border-radius: var(--radius-sm);
+            transition: all 0.18s;
+            white-space: nowrap;
+        }
+
+        .menu a:hover { background: rgba(55,138,221,0.22); color: var(--white); }
+        .menu a.active { background: var(--blue-m); color: var(--white); }
+
+        @media (max-width: 700px) {
+            .nav-toggle { display: flex; }
+            .menu-row { display: none; flex-direction: column; align-items: stretch; padding: 0.5rem 1.25rem 1rem; gap: 0; }
+            .menu-row.open { display: flex; }
+            .menu { flex-direction: column; align-items: stretch; width: 100%; gap: 0; }
+            .menu a { display: block; font-size: 0.88rem; padding: 0.55rem 0.5rem; }
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #0C2A4A 55%, #1A4A7A 100%);
+            padding: 4rem 2.5rem 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(55,138,221,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(55,138,221,0.07) 1px, transparent 1px);
+            background-size: 52px 52px;
+        }
+
+        .page-hero-inner {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 1.1rem;
+        }
+        .breadcrumb a { color: var(--blue-l); }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(55,138,221,0.15);
+            border: 1px solid rgba(55,138,221,0.3);
+            color: var(--blue-l);
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.85rem;
+            border-radius: 100px;
+            margin-bottom: 1.1rem;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-head);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.85rem;
+        }
+
+        .page-hero h1 span { color: var(--blue); }
+
+        .page-hero p {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .hero-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue-m), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            color: var(--white);
+            border: 4px solid rgba(55,138,221,0.4);
+        }
+
+        .page-body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3.5rem 2.5rem 5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blue-m);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-family: var(--font-head);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .level-card {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: 1.8rem;
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .level-card:hover {
+            border-color: var(--blue);
+            box-shadow: 0 12px 30px rgba(55,138,221,0.12);
+            transform: translateY(-6px);
+        }
+
+        .level-card h3 {
+            font-family: var(--font-head);
+            font-size: 1.25rem;
+            color: var(--navy);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .level-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .level-card li {
+            padding: 0.45rem 0;
+            position: relative;
+            padding-left: 1.6rem;
+            color: var(--gray-600);
+        }
+
+        .level-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.45);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.82rem;
+        }
+        footer span { color: var(--blue-l); }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="navbar-brand">IA Educativa</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="menu-row" id="menuRow">
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="presentacion.html">Presentación</a></li>
+                <li><a href="introduccion.html">Introducción</a></li>
+                <li><a href="prompts.html">Prompts</a></li>
+                <li><a href="contenidos.html">Contenidos IA</a></li>
+                <li><a href="multimedia.html">Multimedia</a></li>
+                <li><a href="scratch.html">Scratch</a></li>
+                <li><a href="aprendizaje.html" class="active">Aprendizaje</a></li>
+                <li><a href="herramientas.html">Herramientas</a></li>
+                <li><a href="reflexiones.html">Reflexiones</a></li>
+                <li><a href="conclusiones.html">Conclusiones</a></li>
+                <li><a href="referencias.html">Referencias</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <div>
+                <div class="breadcrumb">
+                    <a href="index.html">Inicio</a>
+                    <span>/</span>
+                    <span>Aprendizaje</span>
+                </div>
+                <div class="page-eyebrow">IA Adaptativa</div>
+                <h1>Personalización del<br><span>Aprendizaje</span></h1>
+                <p>La inteligencia artificial permite adaptar contenidos, ritmo y evaluaciones según las necesidades, estilo y progreso de cada estudiante.</p>
+            </div>
+            <div class="hero-avatar">🎯</div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="page-body">
+
+        <div class="reveal">
+            <div class="section-label">Enfoque Educativo</div>
+            <div class="section-title">Niveles de Personalización</div>
+            <p style="max-width: 700px; color: var(--gray-600); margin-bottom: 2.5rem;">
+                Mediante herramientas de IA es posible generar experiencias educativas diferenciadas que se ajustan automáticamente al nivel, intereses y ritmo de aprendizaje de cada persona.
+            </p>
+
+            <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                
+                <div class="level-card">
+                    <h3><span style="font-size: 1.4rem;">🌱</span> Nivel Básico</h3>
+                    <p>Actividades sencillas enfocadas en la comprensión de conceptos fundamentales y la adquisición de conocimientos básicos.</p>
+                    <ul>
+                        <li>Preguntas de selección múltiple</li>
+                        <li>Lecturas guiadas con apoyo visual</li>
+                        <li>Ejercicios básicos y repetitivos</li>
+                        <li>Retroalimentación inmediata</li>
+                    </ul>
+                </div>
+
+                <div class="level-card">
+                    <h3><span style="font-size: 1.4rem;">🔧</span> Nivel Intermedio</h3>
+                    <p>Actividades que promueven el análisis, la aplicación práctica y la conexión entre conceptos.</p>
+                    <ul>
+                        <li>Estudios de caso reales</li>
+                        <li>Resolución de problemas contextualizados</li>
+                        <li>Mapas conceptuales interactivos</li>
+                        <li>Actividades de síntesis</li>
+                    </ul>
+                </div>
+
+                <div class="level-card">
+                    <h3><span style="font-size: 1.4rem;">🚀</span> Nivel Avanzado</h3>
+                    <p>Retos complejos orientados al pensamiento crítico, la investigación y la creación de soluciones.</p>
+                    <ul>
+                        <li>Proyectos colaborativos</li>
+                        <li>Desarrollo de aplicaciones o prototipos</li>
+                        <li>Análisis de datos y toma de decisiones</li>
+                        <li>Investigación y propuestas innovadoras</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Sección adicional más interactiva -->
+        <div class="reveal">
+            <div class="section-label">Ventajas de la IA</div>
+            <div class="section-title">¿Por qué personalizar el aprendizaje?</div>
+            <div class="prose-card">
+                <p>La inteligencia artificial analiza el desempeño del estudiante en tiempo real y ajusta automáticamente la dificultad, el tipo de contenido y el estilo de enseñanza. Esto genera una experiencia educativa más motivadora, efectiva y equitativa.</p>
+                <p>Entre sus principales beneficios se encuentran:</p>
+                <ul style="margin-top: 1rem; columns: 2; gap: 2rem;">
+                    <li>Mayor motivación y engagement</li>
+                    <li>Reducción de la brecha educativa</li>
+                    <li>Optimización del tiempo de estudio</li>
+                    <li>Retroalimentación instantánea y personalizada</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <span>Johan Sebastián Sarmiento Merchan</span> — Portafolio IA Educativa · Unidades Tecnológicas de Santander</p>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('navToggle');
+        const menuRow = document.getElementById('menuRow');
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('open');
+            menuRow.classList.toggle('open');
+        });
+
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
